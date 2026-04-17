@@ -152,6 +152,12 @@ canvas {
     width: 100% !important;
     justify-content: center !important;
   }
+
+  /* ADJUST DOTTED LINES SIZE ON TABLET PORTRAIT */
+  nav > div.absolute.top-\[100px\] div {
+    height: 10px !important;
+    background-size: 20px 100% !important;
+  }
 }
 
 /* ============================================
@@ -203,10 +209,46 @@ canvas {
   .perspective-\[1000px\] > div:nth-child(8) [style*="transform"] {
     transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
+
+  /* ADJUST DOTTED LINES SIZE ON TABLET LANDSCAPE */
+  nav > div.absolute.top-\[100px\] div {
+    height: 12px !important;
+    background-size: 24px 100% !important;
+  }
 }
 @media (max-width: 768px) {
   /* Hide the dotted gold navbar border on mobile — it clips awkwardly */
+  /* If you want to show it but smaller, use the rule below instead of display: none */
   .navbar-dotted-border {
     display: none;
+  }
+
+  /* 
+     FIX NAVBAR GLITCHING ON MOBILE 
+     Added per user request to prevent flickering during card swipes.
+     Enabling hide-on-scroll-down / show-on-scroll-up by removing transform overrides.
+  */
+  nav {
+    will-change: transform;
+    position: fixed !important;
+  }
+
+  /* 
+     ADJUST DOTTED LINES SIZE ON MOBILE
+     Adjust height for dot thickness and background-size for dot spacing.
+  */
+  nav > div.absolute.top-\[100px\] div {
+    height: 7px !important;
+    background-size: 16px 100% !important;
+  }
+
+  /* 
+     MENU PAGE SWIPE CONTAINER FIXES
+     Add touch-action and smooth scrolling to prevent swipe events 
+     from bubbling up to scroll listeners.
+  */
+  main div[class*="md:hidden"] section.relative.px-4 {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
   }
 }
