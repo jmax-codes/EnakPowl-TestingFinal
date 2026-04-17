@@ -166,7 +166,7 @@ canvas {
   */
   main section.bg-brand-red.text-center:nth-of-type(4) {
     padding-top: 15vh !important;
-    padding-bottom: 12vh !important;
+    padding-bottom: 4vh !important; /* Reduced from 12vh to pull testimonials closer */
   }
 
   main section.bg-brand-red.text-center:nth-of-type(4) > div.grid {
@@ -188,6 +188,16 @@ canvas {
     font-weight: 800 !important;
     opacity: 0.7 !important;
     margin-top: 0 !important;
+  }
+
+  /* 
+     TESTIMONIALS - TABLET PORTRAIT ADJUSTMENTS
+     Reduce vertical footprint to minimize the gap between Stats and Testimonials.
+  */
+  main section#testimonials:nth-of-type(5) {
+    height: 55vh !important; /* Reduced from 70vh */
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 }
 
